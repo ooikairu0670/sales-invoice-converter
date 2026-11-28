@@ -1,0 +1,13 @@
+services:
+  - type: web
+    runtime: node
+    name: sales-invoice-converter
+    plan: free
+    buildCommand: test -f dist/index.html
+    startCommand: node server.mjs
+    healthCheckPath: /health
+    envVars:
+      - key: ACCESS_PASSWORD
+        sync: false
+      - key: SESSION_SECRET
+        generateValue: true
